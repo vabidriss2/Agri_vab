@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri VAB — Produits Frais & Agriculture Locale</title>
+  <meta name="description"
+    content="Exploitation agricole familiale proposant fruits, légumes, céréales et produits transformés en circuit court. Vente directe, livraison et ateliers.">
+  <meta property="og:title" content="Agri VAB — Produits Frais & Agriculture Locale">
+  <meta property="og:description"
+    content="Exploitation agricole familiale — fruits, légumes, céréales en circuit court.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header injected by JS -->
+    <div id="header-root"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&h=900&fit=crop"
+          alt="Champs agricoles" loading="eager">
+      </div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-tag" data-i18n="hero.tag">🌿 Agriculture locale & responsable</div>
+          <h1>
+            <span data-i18n="hero.title_1">Des produits frais</span><br>
+            <span class="highlight" data-i18n="hero.title_highlight">de notre ferme</span><br>
+            <span data-i18n="hero.title_2">à votre table</span>
+          </h1>
+          <p data-i18n="hero.subtitle">Découvrez nos fruits, légumes et céréales cultivés avec passion. Vente directe,
+            livraison à domicile et ateliers pédagogiques pour toute la famille.</p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-accent btn-lg" data-i18n="hero.cta_products">Découvrir nos
+              produits</a>
+            <a href="contact.html" class="btn btn-secondary btn-lg"
+              style="border-color: rgba(255,255,255,0.4); color: white;" data-i18n="hero.cta_contact">Nous contacter</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-counter="40">0</div>
+            <div class="hero-stat-label" data-i18n="hero.stat_years">ans d'expérience</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-counter="120">0</div>
+            <div class="hero-stat-label" data-i18n="hero.stat_products">produits frais</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-counter="2500">0</div>
+            <div class="hero-stat-label" data-i18n="hero.stat_clients">clients satisfaits</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-value" data-counter="45">0</div>
+            <div class="hero-stat-label" data-i18n="hero.stat_hectares">hectares cultivés</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-decor hero-decor-1">🌿</div>
+      <div class="hero-decor hero-decor-2">🍃</div>
+      <div class="hero-decor hero-decor-3">🌾</div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section" id="featured-products">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 data-i18n="products.title">Nos Produits</h2>
+          <p class="subtitle" data-i18n="products.subtitle">Des produits frais et de saison, cultivés avec soin sur
+            notre exploitation agricole familiale.</p>
+        </div>
+        <div class="grid grid-4 stagger-children" id="homeProductsGrid">
+          <!-- Filled by JS -->
+        </div>
+        <div class="text-center" style="margin-top: var(--space-2xl);">
+          <a href="products.html" class="btn btn-primary" data-i18n="products.view_all">Voir tous nos produits →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="section section-bg" id="services-preview">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 data-i18n="services.title">Nos Services</h2>
+          <p class="subtitle" data-i18n="services.subtitle">Au-delà de nos produits, nous vous proposons une expérience
+            complète autour de l'agriculture locale.</p>
+        </div>
+        <div class="grid grid-4 stagger-children" id="homeServicesGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 data-i18n="testimonials.title">Ce que disent nos clients</h2>
+          <p class="subtitle" data-i18n="testimonials.subtitle">Découvrez les avis de ceux qui nous font confiance.</p>
+        </div>
+        <div class="grid grid-3 stagger-children" id="testimonialsGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="newsletter reveal">
+          <h3 data-i18n="newsletter.title">Restez informé</h3>
+          <p data-i18n="newsletter.subtitle">Inscrivez-vous à notre newsletter pour recevoir nos offres et actualités.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" required data-i18n-placeholder="newsletter.placeholder"
+              placeholder="Votre adresse email">
+            <button type="submit" class="btn btn-accent" data-i18n="newsletter.subscribe">S'inscrire</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer injected by JS -->
+    <div id="footer-root"></div>
+  </div>
+
+  <script type="module">
+    import { initLoader } from './src/js/loader.js';
+    import { renderHeader, initHeader } from './src/js/header.js';
+    import { renderFooter, initFooter } from './src/js/footer.js';
+    import { initI18n, t, applyTranslations } from './src/js/i18n.js';
+    import { initAnimations, initCounters, initParallax } from './src/js/animations.js';
+    import { getProducts, sampleTestimonials } from './src/js/data.js';
+    import { formatPrice } from './src/js/currency.js';
+    import './src/css/variables.css';
+    import './src/css/base.css';
+    import './src/css/components.css';
+    import './src/css/layout.css';
+    import './src/css/responsive.css';
+
+    // Init Loader immediately
+    initLoader();
+
+    // Inject header & footer
+    document.getElementById('header-root').innerHTML = renderHeader('home');
+    document.getElementById('footer-root').innerHTML = renderFooter();
+
+    // Render featured products (first 4)
+    function renderHomeProducts() {
+      const products = getProducts().slice(0, 4);
+      document.getElementById('homeProductsGrid').innerHTML = products.map(p => `
+      <div class="card">
+        <div class="card-img-wrapper">
+          <img class="card-img" src="${p.image}" alt="${p.name}" loading="lazy">
+          ${p.badge ? `<span class="card-badge" data-i18n="products.${p.badge}">${t('products.' + p.badge)}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">${p.name}</h4>
+          <div class="card-price">${formatPrice(p.price)} <span data-i18n="products.${p.unit}">${t('products.' + p.unit)}</span></div>
+        </div>
+      </div>
+    `).join('');
+
+      applyTranslations();
+    }
+
+    // Render services
+    const services = [
+      { icon: '🏪', key: 'direct_sale' },
+      { icon: '🚚', key: 'delivery' },
+      { icon: '👨‍🍳', key: 'workshops' },
+      { icon: '🎓', key: 'visits' }
+    ];
+    document.getElementById('homeServicesGrid').innerHTML = services.map(s => `
+      <div class="service-card">
+        <div class="service-icon"><span>${s.icon}</span></div>
+        <h4 class="card-title" data-i18n="services.${s.key}">${t('services.' + s.key)}</h4>
+        <p class="card-text" data-i18n="services.${s.key}_desc">${t('services.' + s.key + '_desc')}</p>
+        <a href="services.html" class="btn btn-secondary btn-sm" data-i18n="services.learn_more">${t('services.learn_more')}</a>
+      </div>
+    `).join('');
+
+    // Render testimonials
+    document.getElementById('testimonialsGrid').innerHTML = sampleTestimonials.map(test => `
+      <div class="testimonial">
+        <p class="testimonial-text">${test.text}</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">${test.initials}</div>
+          <div>
+            <div class="testimonial-name">${test.name}</div>
+            <div class="testimonial-role">${test.role}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    // Newsletter form
+    document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.innerHTML = `<p style="color: white; font-weight: 600;">✅ ${t('newsletter.success')}</p>`;
+    });
+
+    // Listen for currency changes
+    window.addEventListener('currencyChange', () => {
+      renderHomeProducts();
+    });
+
+    // Init all
+    renderHomeProducts();
+    initI18n();
+    initHeader();
+    initFooter();
+    requestAnimationFrame(() => {
+      initAnimations();
+      initCounters();
+      initParallax();
+    });
+
+  </script>
+</body>
+
+</html>

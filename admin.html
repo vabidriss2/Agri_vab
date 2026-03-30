@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Agri VAB</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div class="admin-login" id="adminLogin">
+            <div class="admin-login-card">
+                <div style="font-size: 3rem; margin-bottom: var(--space-lg);">🔐</div>
+                <h2 data-i18n="admin.login_title" style="margin-bottom: var(--space-xl);">Connexion Admin</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="password" class="form-input" id="adminPassword" placeholder="Mot de passe" required
+                            style="text-align: center;">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-i18n="admin.login">Se
+                        connecter</button>
+                    <p id="loginError"
+                        style="color: var(--color-error); font-size: var(--text-sm); margin-top: var(--space-md); display: none;"
+                        data-i18n="admin.wrong_password">Mot de passe incorrect</p>
+                </form>
+                <p style="margin-top: var(--space-xl); font-size: var(--text-xs); color: var(--color-text-muted);">Mot
+                    de passe par défaut : admin123</p>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div class="admin-layout" id="adminDashboard" style="display: none;">
+            <aside class="admin-sidebar">
+                <a href="index.html" class="logo" style="margin-bottom: var(--space-2xl); display: flex;">
+                    <div class="logo-icon">🌱</div>
+                    <span class="logo-text">Agri VAB</span>
+                </a>
+
+                <nav class="admin-nav">
+                    <button class="admin-nav-link active" data-section="dashboard">📊 <span
+                            data-i18n="admin.dashboard">Tableau de bord</span></button>
+                    <button class="admin-nav-link" data-section="products">🥕 <span
+                            data-i18n="admin.manage_products">Gérer les produits</span></button>
+                    <button class="admin-nav-link" data-section="blog">📰 <span data-i18n="admin.manage_blog">Gérer les
+                            articles</span></button>
+                </nav>
+
+                <button class="admin-nav-link" id="adminLogout"
+                    style="margin-top: auto; position: absolute; bottom: var(--space-xl); left: var(--space-xl); right: var(--space-xl);">🚪
+                    <span data-i18n="admin.logout">Déconnexion</span></button>
+            </aside>
+
+            <main class="admin-main">
+                <!-- Dashboard Section -->
+                <div id="section-dashboard">
+                    <div class="admin-header">
+                        <h2 data-i18n="admin.dashboard">Tableau de bord</h2>
+                    </div>
+                    <div class="grid grid-2 gap-xl" style="margin-bottom: var(--space-2xl);">
+                        <div class="admin-card text-center">
+                            <div style="font-size: 2rem; margin-bottom: var(--space-sm);">🥕</div>
+                            <div style="font-size: var(--text-3xl); font-weight: 700; color: var(--color-primary);"
+                                id="dashProductCount">0</div>
+                            <div style="color: var(--color-text-muted); font-size: var(--text-sm);"
+                                data-i18n="admin.total_products">Total Produits</div>
+                        </div>
+                        <div class="admin-card text-center">
+                            <div style="font-size: 2rem; margin-bottom: var(--space-sm);">📰</div>
+                            <div style="font-size: var(--text-3xl); font-weight: 700; color: var(--color-secondary);"
+                                id="dashBlogCount">0</div>
+                            <div style="color: var(--color-text-muted); font-size: var(--text-sm);"
+                                data-i18n="admin.total_articles">Total Articles</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Section -->
+                <div id="section-products" style="display: none;">
+                    <div class="admin-header">
+                        <h2 data-i18n="admin.manage_products">Gérer les produits</h2>
+                        <button class="btn btn-primary" id="addProductBtn">+ <span data-i18n="admin.add_product">Ajouter
+                                un produit</span></button>
+                    </div>
+                    <div class="admin-card">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.name">Nom</th>
+                                    <th data-i18n="admin.category">Catégorie</th>
+                                    <th data-i18n="admin.price">Prix</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Blog Section -->
+                <div id="section-blog" style="display: none;">
+                    <div class="admin-header">
+                        <h2 data-i18n="admin.manage_blog">Gérer les articles</h2>
+                        <button class="btn btn-primary" id="addArticleBtn">+ <span data-i18n="admin.add_article">Ajouter
+                                un article</span></button>
+                    </div>
+                    <div class="admin-card">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.article_title">Titre</th>
+                                    <th data-i18n="admin.article_category">Catégorie</th>
+                                    <th data-i18n="admin.article_date">Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="blogTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Product Modal -->
+        <div class="modal-backdrop" id="productModalBackdrop"></div>
+        <div class="modal" id="productModal">
+            <div class="modal-header">
+                <h3 id="productModalTitle" data-i18n="admin.add_product">Ajouter un produit</h3>
+                <button class="modal-close" id="productModalClose">✕</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productEditId">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin.name">Nom</label>
+                    <input type="text" class="form-input" id="productName" required>
+                </div>
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="admin.category">Catégorie</label>
+                        <select class="form-input form-select" id="productCategory">
+                            <option value="fruits">Fruits</option>
+                            <option value="vegetables">Légumes</option>
+                            <option value="cereals">Céréales</option>
+                            <option value="transformed">Transformés</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="admin.price">Prix (€)</label>
+                        <input type="number" step="0.10" class="form-input" id="productPrice" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin.image_url">URL de l'image</label>
+                    <input type="url" class="form-input" id="productImage">
+                </div>
+                <div style="display: flex; gap: var(--space-md); justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" id="productCancelBtn"
+                        data-i18n="admin.cancel">Annuler</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="admin.save">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Article Modal -->
+        <div class="modal-backdrop" id="articleModalBackdrop"></div>
+        <div class="modal" id="articleModal">
+            <div class="modal-header">
+                <h3 id="articleModalTitle" data-i18n="admin.add_article">Ajouter un article</h3>
+                <button class="modal-close" id="articleModalClose">✕</button>
+            </div>
+            <form id="articleForm">
+                <input type="hidden" id="articleEditId">
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin.article_title">Titre</label>
+                    <input type="text" class="form-input" id="articleTitle" required>
+                </div>
+                <div class="grid grid-2 gap-md">
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="admin.article_category">Catégorie</label>
+                        <select class="form-input form-select" id="articleCategory">
+                            <option value="news">Actualités</option>
+                            <option value="recipes">Recettes</option>
+                            <option value="tips">Conseils</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-i18n="admin.article_date">Date</label>
+                        <input type="date" class="form-input" id="articleDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin.description">Description</label>
+                    <textarea class="form-input form-textarea" id="articleExcerpt" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" data-i18n="admin.image_url">URL de l'image</label>
+                    <input type="url" class="form-input" id="articleImage">
+                </div>
+                <div style="display: flex; gap: var(--space-md); justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" id="articleCancelBtn"
+                        data-i18n="admin.cancel">Annuler</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="admin.save">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initI18n, t } from './src/js/i18n.js';
+        import { getProducts, saveProducts, getBlogPosts, saveBlogPosts, sampleProducts, sampleBlogPosts } from './src/js/data.js';
+        import './src/css/variables.css';
+        import './src/css/base.css';
+        import './src/css/components.css';
+        import './src/css/layout.css';
+        import './src/css/responsive.css';
+
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pw = document.getElementById('adminPassword').value;
+            if (pw === ADMIN_PASSWORD) {
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'flex';
+                sessionStorage.setItem('agri-admin', 'true');
+                refreshAll();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+
+        // Auto-login if session active
+        if (sessionStorage.getItem('agri-admin')) {
+            document.getElementById('adminLogin').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'flex';
+        }
+
+        // Logout
+        document.getElementById('adminLogout').addEventListener('click', () => {
+            sessionStorage.removeItem('agri-admin');
+            document.getElementById('adminLogin').style.display = 'flex';
+            document.getElementById('adminDashboard').style.display = 'none';
+        });
+
+        // Navigation
+        document.querySelectorAll('.admin-nav-link[data-section]').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelectorAll('.admin-nav-link[data-section]').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                const section = link.dataset.section;
+                document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+                document.getElementById(`section-${section}`).style.display = 'block';
+            });
+        });
+
+        // ---- Products CRUD ----
+        function renderProductsTable() {
+            const products = getProducts();
+            document.getElementById('dashProductCount').textContent = products.length;
+            document.getElementById('productsTableBody').innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category}</td>
+          <td>${p.price}€</td>
+          <td>
+            <div class="admin-actions">
+              <button class="btn btn-secondary btn-sm edit-product" data-id="${p.id}">✏️</button>
+              <button class="btn btn-sm delete-product" data-id="${p.id}" style="color: var(--color-error);">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        // Add product btn
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+            document.getElementById('productEditId').value = '';
+            document.getElementById('productForm').reset();
+            document.getElementById('productModalTitle').textContent = t('admin.add_product');
+            openModal('product');
+        });
+
+        // Product form submit
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const products = getProducts();
+            const editId = document.getElementById('productEditId').value;
+            const newProduct = {
+                id: editId ? parseInt(editId) : Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: document.getElementById('productPrice').value,
+                unit: 'per_kg',
+                badge: '',
+                image: document.getElementById('productImage').value || 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=300&fit=crop'
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === parseInt(editId));
+                if (idx !== -1) products[idx] = newProduct;
+            } else {
+                products.push(newProduct);
+            }
+
+            saveProducts(products);
+            closeModal('product');
+            renderProductsTable();
+        });
+
+        // Edit/Delete products (event delegation)
+        document.getElementById('productsTableBody').addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.edit-product');
+            const deleteBtn = e.target.closest('.delete-product');
+
+            if (editBtn) {
+                const id = parseInt(editBtn.dataset.id);
+                const product = getProducts().find(p => p.id === id);
+                if (product) {
+                    document.getElementById('productEditId').value = product.id;
+                    document.getElementById('productName').value = product.name;
+                    document.getElementById('productCategory').value = product.category;
+                    document.getElementById('productPrice').value = product.price;
+                    document.getElementById('productImage').value = product.image || '';
+                    document.getElementById('productModalTitle').textContent = t('admin.edit');
+                    openModal('product');
+                }
+            }
+
+            if (deleteBtn) {
+                const id = parseInt(deleteBtn.dataset.id);
+                const products = getProducts().filter(p => p.id !== id);
+                saveProducts(products);
+                renderProductsTable();
+            }
+        });
+
+        // ---- Blog CRUD ----
+        function renderBlogTable() {
+            const posts = getBlogPosts();
+            document.getElementById('dashBlogCount').textContent = posts.length;
+            document.getElementById('blogTableBody').innerHTML = posts.map(p => `
+        <tr>
+          <td><strong>${p.title}</strong></td>
+          <td>${p.category}</td>
+          <td>${p.date}</td>
+          <td>
+            <div class="admin-actions">
+              <button class="btn btn-secondary btn-sm edit-article" data-id="${p.id}">✏️</button>
+              <button class="btn btn-sm delete-article" data-id="${p.id}" style="color: var(--color-error);">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        document.getElementById('addArticleBtn').addEventListener('click', () => {
+            document.getElementById('articleEditId').value = '';
+            document.getElementById('articleForm').reset();
+            document.getElementById('articleModalTitle').textContent = t('admin.add_article');
+            openModal('article');
+        });
+
+        document.getElementById('articleForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const posts = getBlogPosts();
+            const editId = document.getElementById('articleEditId').value;
+            const newPost = {
+                id: editId ? parseInt(editId) : Date.now(),
+                title: document.getElementById('articleTitle').value,
+                excerpt: document.getElementById('articleExcerpt').value,
+                category: document.getElementById('articleCategory').value,
+                date: document.getElementById('articleDate').value,
+                author: 'Admin',
+                image: document.getElementById('articleImage').value || 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=400&fit=crop'
+            };
+
+            if (editId) {
+                const idx = posts.findIndex(p => p.id === parseInt(editId));
+                if (idx !== -1) posts[idx] = newPost;
+            } else {
+                posts.unshift(newPost);
+            }
+
+            saveBlogPosts(posts);
+            closeModal('article');
+            renderBlogTable();
+        });
+
+        document.getElementById('blogTableBody').addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.edit-article');
+            const deleteBtn = e.target.closest('.delete-article');
+
+            if (editBtn) {
+                const id = parseInt(editBtn.dataset.id);
+                const post = getBlogPosts().find(p => p.id === id);
+                if (post) {
+                    document.getElementById('articleEditId').value = post.id;
+                    document.getElementById('articleTitle').value = post.title;
+                    document.getElementById('articleCategory').value = post.category;
+                    document.getElementById('articleDate').value = post.date;
+                    document.getElementById('articleExcerpt').value = post.excerpt;
+                    document.getElementById('articleImage').value = post.image || '';
+                    document.getElementById('articleModalTitle').textContent = t('admin.edit');
+                    openModal('article');
+                }
+            }
+
+            if (deleteBtn) {
+                const id = parseInt(deleteBtn.dataset.id);
+                const posts = getBlogPosts().filter(p => p.id !== id);
+                saveBlogPosts(posts);
+                renderBlogTable();
+            }
+        });
+
+        // ---- Modals ----
+        function openModal(type) {
+            document.getElementById(`${type}ModalBackdrop`).classList.add('active');
+            document.getElementById(`${type}Modal`).classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(`${type}ModalBackdrop`).classList.remove('active');
+            document.getElementById(`${type}Modal`).classList.remove('active');
+        }
+
+        // Close buttons
+        ['product', 'article'].forEach(type => {
+            document.getElementById(`${type}ModalClose`).addEventListener('click', () => closeModal(type));
+            document.getElementById(`${type}CancelBtn`).addEventListener('click', () => closeModal(type));
+            document.getElementById(`${type}ModalBackdrop`).addEventListener('click', () => closeModal(type));
+        });
+
+        // Refresh all
+        function refreshAll() {
+            renderProductsTable();
+            renderBlogTable();
+        }
+
+        initI18n();
+        refreshAll();
+    </script>
+</body>
+
+</html>

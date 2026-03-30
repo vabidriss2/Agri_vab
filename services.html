@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Services — Agri VAB</title>
+    <meta name="description"
+        content="Vente directe à la ferme, livraison à domicile, ateliers thématiques et visites pédagogiques. Découvrez tous nos services.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+
+<body>
+    <div id="app">
+        <div id="header-root"></div>
+
+        <section class="page-header">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&h=400&fit=crop"
+                    alt="Services Hero" loading="lazy">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container reveal">
+                <div class="breadcrumb">
+                    <a href="index.html" data-i18n="nav.home">Accueil</a> / <span
+                        data-i18n="nav.services">Services</span>
+                </div>
+                <h1 data-i18n="services.title">Nos Services</h1>
+                <p class="subtitle" style="color: rgba(255,255,255,0.8); margin: 0 auto;" data-i18n="services.subtitle">
+                    Au-delà de nos produits, nous vous proposons une expérience complète autour de l'agriculture locale.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Detail -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-2 gap-2xl" id="servicesDetail">
+                    <!-- Service 1: Vente Directe -->
+                    <div class="reveal-left" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                        <div style="border-radius: var(--radius-xl); overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&h=400&fit=crop"
+                                alt="Vente directe" style="width:100%; height: 300px; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h3 data-i18n="services.direct_sale">🏪 Vente Directe</h3>
+                            <p data-i18n="services.direct_sale_desc"
+                                style="margin-top: var(--space-md); color: var(--color-text-light);">Rendez-vous à notre
+                                point de vente pour acheter vos produits frais directement à la ferme. Ouvert du mardi
+                                au samedi.</p>
+                            <ul
+                                style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Produits
+                                    récoltés le jour même</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Conseils
+                                    personnalisés</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Ouvert mardi -
+                                    samedi, 8h - 18h</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 2: Livraison -->
+                    <div class="reveal-right" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                        <div style="border-radius: var(--radius-xl); overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop"
+                                alt="Livraison à domicile" style="width:100%; height: 300px; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h3 data-i18n="services.delivery">🚚 Livraison à Domicile</h3>
+                            <p data-i18n="services.delivery_desc"
+                                style="margin-top: var(--space-md); color: var(--color-text-light);">Recevez vos paniers
+                                de produits frais directement chez vous. Livraison chaque semaine dans un rayon de 30
+                                km.</p>
+                            <ul
+                                style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Paniers
+                                    composés sur mesure</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Livraison
+                                    hebdomadaire</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Rayon de 30 km
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 3: Ateliers -->
+                    <div class="reveal-left" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                        <div style="border-radius: var(--radius-xl); overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=600&h=400&fit=crop"
+                                alt="Ateliers thématiques" style="width:100%; height: 300px; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h3 data-i18n="services.workshops">👨‍🍳 Ateliers Thématiques</h3>
+                            <p data-i18n="services.workshops_desc"
+                                style="margin-top: var(--space-md); color: var(--color-text-light);">Participez à nos
+                                ateliers de cuisine, jardinage et transformation de produits. Pour adultes et enfants.
+                            </p>
+                            <ul
+                                style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Ateliers
+                                    cuisine & confitures</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Jardinage et
+                                    permaculture</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Pour adultes et
+                                    enfants</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Service 4: Visites -->
+                    <div class="reveal-right" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+                        <div style="border-radius: var(--radius-xl); overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1595508064774-5ff825a66382?w=600&h=400&fit=crop"
+                                alt="Visites pédagogiques" style="width:100%; height: 300px; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h3 data-i18n="services.visits">🎓 Visites Pédagogiques</h3>
+                            <p data-i18n="services.visits_desc"
+                                style="margin-top: var(--space-md); color: var(--color-text-light);">Découvrez notre
+                                exploitation lors de visites guidées. Idéal pour les écoles, familles et groupes.</p>
+                            <ul
+                                style="margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm);">
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Visites guidées
+                                    de 2h</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Groupes
+                                    scolaires bienvenus</li>
+                                <li style="color: var(--color-text-light); font-size: var(--text-sm);">✅ Dégustation
+                                    incluse</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section section-bg">
+            <div class="container text-center">
+                <h2 class="reveal">Intéressé par nos services ?</h2>
+                <p class="subtitle reveal" style="margin: var(--space-lg) auto var(--space-xl);">Contactez-nous pour
+                    réserver un atelier, planifier une visite ou organiser votre livraison.</p>
+                <a href="contact.html" class="btn btn-primary btn-lg reveal" data-i18n="hero.cta_contact">Nous
+                    contacter</a>
+            </div>
+        </section>
+
+        <div id="footer-root"></div>
+    </div>
+
+    <script type="module">
+        import { initLoader } from './src/js/loader.js';
+        import { renderHeader, initHeader } from './src/js/header.js';
+        import { renderFooter, initFooter } from './src/js/footer.js';
+        import { initI18n } from './src/js/i18n.js';
+        import { initAnimations } from './src/js/animations.js';
+        import './src/css/variables.css';
+        import './src/css/base.css';
+        import './src/css/components.css';
+        import './src/css/layout.css';
+        import './src/css/responsive.css';
+
+        // Init Loader immediately
+        initLoader();
+
+        document.getElementById('header-root').innerHTML = renderHeader('services');
+        document.getElementById('footer-root').innerHTML = renderFooter();
+        initI18n();
+        initHeader();
+        initFooter();
+        requestAnimationFrame(() => initAnimations());
+    </script>
+</body>
+
+</html>

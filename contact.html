@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Agri VAB</title>
+    <meta name="description"
+        content="Contactez Agri VAB pour vos commandes, livraisons, réservations d'ateliers ou toute question.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+
+<body>
+    <div id="app">
+        <div id="header-root"></div>
+
+        <section class="page-header">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=1600&h=400&fit=crop"
+                    alt="Contact Hero" loading="lazy">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container reveal">
+                <div class="breadcrumb">
+                    <a href="index.html" data-i18n="nav.home">Accueil</a> / <span data-i18n="nav.contact">Contact</span>
+                </div>
+                <h1 data-i18n="contact.title">Contactez-nous</h1>
+                <p class="subtitle" style="color: rgba(255,255,255,0.8); margin: 0 auto;" data-i18n="contact.subtitle">
+                    Une question, une commande ou une réservation ? N'hésitez pas à nous écrire.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-2 gap-2xl">
+                    <!-- Contact Form -->
+                    <div class="reveal-left">
+                        <div class="admin-card">
+                            <form id="contactForm" style="position: relative;">
+                                <!-- Honeypot anti-spam -->
+                                <div class="form-honey" aria-hidden="true">
+                                    <label for="website">Website</label>
+                                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="contact.form_name">Votre nom complet</label>
+                                    <input type="text" class="form-input" id="contactName" required
+                                        data-i18n-placeholder="contact.form_name" placeholder="Votre nom complet">
+                                </div>
+
+                                <div class="grid grid-2 gap-md">
+                                    <div class="form-group">
+                                        <label class="form-label" data-i18n="contact.form_email">Votre adresse
+                                            email</label>
+                                        <input type="email" class="form-input" id="contactEmail" required
+                                            data-i18n-placeholder="contact.form_email"
+                                            placeholder="Votre adresse email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" data-i18n="contact.form_phone">Numéro de
+                                            téléphone</label>
+                                        <input type="tel" class="form-input" id="contactPhone"
+                                            data-i18n-placeholder="contact.form_phone"
+                                            placeholder="Numéro de téléphone">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="contact.form_subject">Sujet</label>
+                                    <select class="form-input form-select" id="contactSubject">
+                                        <option value="general" data-i18n="contact.form_subject_general">Question
+                                            générale</option>
+                                        <option value="order" data-i18n="contact.form_subject_order">Commande</option>
+                                        <option value="delivery" data-i18n="contact.form_subject_delivery">Livraison
+                                        </option>
+                                        <option value="workshop" data-i18n="contact.form_subject_workshop">Atelier /
+                                            Visite</option>
+                                        <option value="other" data-i18n="contact.form_subject_other">Autre</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" data-i18n="contact.form_message">Votre message</label>
+                                    <textarea class="form-input form-textarea" id="contactMessage" required
+                                        data-i18n-placeholder="contact.form_message"
+                                        placeholder="Votre message"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;"
+                                    data-i18n="contact.form_submit">Envoyer le message</button>
+                            </form>
+                            <div id="contactSuccess"
+                                style="display: none; text-align: center; padding: var(--space-2xl);">
+                                <div style="font-size: 3rem; margin-bottom: var(--space-md);">✅</div>
+                                <h3 style="color: var(--color-success);" data-i18n="contact.form_success">Message envoyé
+                                    avec succès !</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="reveal-right">
+                        <div style="display: flex; flex-direction: column; gap: var(--space-xl);">
+                            <!-- Address -->
+                            <div class="admin-card"
+                                style="display: flex; align-items: flex-start; gap: var(--space-lg);">
+                                <div
+                                    style="width: 50px; height: 50px; background: rgba(var(--color-primary-rgb), 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                                    📍</div>
+                                <div>
+                                    <h4 data-i18n="contact.info_address">Adresse</h4>
+                                    <p style="color: var(--color-text-light); font-size: var(--text-sm); margin: 0;"
+                                        data-i18n="contact.info_address_value">Route de la Ferme, 12345 Campagne</p>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="admin-card"
+                                style="display: flex; align-items: flex-start; gap: var(--space-lg);">
+                                <div
+                                    style="width: 50px; height: 50px; background: rgba(var(--color-primary-rgb), 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                                    📞</div>
+                                <div>
+                                    <h4 data-i18n="contact.info_phone">Téléphone</h4>
+                                    <p style="color: var(--color-text-light); font-size: var(--text-sm); margin: 0;"
+                                        data-i18n="contact.info_phone_value">+33 1 23 45 67 89</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="admin-card"
+                                style="display: flex; align-items: flex-start; gap: var(--space-lg);">
+                                <div
+                                    style="width: 50px; height: 50px; background: rgba(var(--color-primary-rgb), 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                                    ✉️</div>
+                                <div>
+                                    <h4 data-i18n="contact.info_email">Email</h4>
+                                    <p style="color: var(--color-text-light); font-size: var(--text-sm); margin: 0;"
+                                        data-i18n="contact.info_email_value">contact@agri-vab.fr</p>
+                                </div>
+                            </div>
+
+                            <!-- Hours -->
+                            <div class="admin-card"
+                                style="display: flex; align-items: flex-start; gap: var(--space-lg);">
+                                <div
+                                    style="width: 50px; height: 50px; background: rgba(var(--color-primary-rgb), 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;">
+                                    🕐</div>
+                                <div>
+                                    <h4 data-i18n="contact.info_hours">Horaires</h4>
+                                    <p style="color: var(--color-text-light); font-size: var(--text-sm); margin: 0;"
+                                        data-i18n="contact.info_hours_value">Mar - Sam : 8h00 - 18h00</p>
+                                </div>
+                            </div>
+
+                            <!-- Social -->
+                            <div class="admin-card">
+                                <h4 data-i18n="contact.social_title" style="margin-bottom: var(--space-md);">Suivez-nous
+                                </h4>
+                                <div class="footer-social">
+                                    <a href="#" aria-label="Facebook">📘</a>
+                                    <a href="#" aria-label="Instagram">📷</a>
+                                    <a href="#" aria-label="Twitter">🐦</a>
+                                    <a href="#" aria-label="YouTube">🎬</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="reveal"
+                    style="margin-top: var(--space-3xl); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-lg);">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.991625516!2d2.292292615!3d48.858370079!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDjCsDUxJzMwLjEiTiAywrAxNyczMi4zIkU!5e0!3m2!1sfr!2sfr!4v1"
+                        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade" title="Localisation Agri VAB">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <div id="footer-root"></div>
+    </div>
+
+    <script type="module">
+        import { initLoader } from './src/js/loader.js';
+        import { renderHeader, initHeader } from './src/js/header.js';
+        import { renderFooter, initFooter } from './src/js/footer.js';
+        import { initI18n, t } from './src/js/i18n.js';
+        import { initAnimations } from './src/js/animations.js';
+        import './src/css/variables.css';
+        import './src/css/base.css';
+        import './src/css/components.css';
+        import './src/css/layout.css';
+        import './src/css/responsive.css';
+
+        // Init Loader immediately
+        initLoader();
+
+        document.getElementById('header-root').innerHTML = renderHeader('contact');
+        document.getElementById('footer-root').innerHTML = renderFooter();
+
+        // Contact form
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Honeypot check
+            const honeypot = document.getElementById('website');
+            if (honeypot && honeypot.value) {
+                return; // Bot detected
+            }
+
+            // Show success
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('contactSuccess').style.display = 'block';
+        });
+
+        initI18n();
+        initHeader();
+        initFooter();
+        requestAnimationFrame(() => initAnimations());
+    </script>
+</body>
+
+</html>

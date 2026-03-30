@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Actualités — Agri VAB</title>
+    <meta name="description"
+        content="Suivez nos actualités, conseils de saison, recettes de la ferme et événements à venir.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+
+<body>
+    <div id="app">
+        <div id="header-root"></div>
+
+        <section class="page-header">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=1600&h=400&fit=crop"
+                    alt="Blog Hero" loading="lazy">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="container reveal">
+                <div class="breadcrumb">
+                    <a href="index.html" data-i18n="nav.home">Accueil</a> / <span data-i18n="nav.blog">Blog</span>
+                </div>
+                <h1 data-i18n="blog.title">Blog & Actualités</h1>
+                <p class="subtitle" style="color: rgba(255,255,255,0.8); margin: 0 auto;" data-i18n="blog.subtitle">
+                    Suivez nos actualités, conseils de saison et recettes de la ferme.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- Filters -->
+                <div class="flex justify-center gap-sm flex-wrap reveal" style="margin-bottom: var(--space-2xl);"
+                    id="blogFilters">
+                    <button class="tag active" data-filter="all" data-i18n="blog.category_all">Tous</button>
+                    <button class="tag" data-filter="news" data-i18n="blog.category_news">Actualités</button>
+                    <button class="tag" data-filter="recipes" data-i18n="blog.category_recipes">Recettes</button>
+                    <button class="tag" data-filter="tips" data-i18n="blog.category_tips">Conseils</button>
+                </div>
+
+                <!-- Blog Grid -->
+                <div class="grid grid-3 stagger-children" id="blogGrid"></div>
+            </div>
+        </section>
+
+        <div id="footer-root"></div>
+    </div>
+
+    <script type="module">
+        import { initLoader } from './src/js/loader.js';
+        import { renderHeader, initHeader } from './src/js/header.js';
+        import { renderFooter, initFooter } from './src/js/footer.js';
+        import { initI18n, t } from './src/js/i18n.js';
+        import { initAnimations } from './src/js/animations.js';
+        import { getBlogPosts } from './src/js/data.js';
+        import './src/css/variables.css';
+        import './src/css/base.css';
+        import './src/css/components.css';
+        import './src/css/layout.css';
+        import './src/css/responsive.css';
+
+        // Init Loader immediately
+        initLoader();
+
+        document.getElementById('header-root').innerHTML = renderHeader('blog');
+        document.getElementById('footer-root').innerHTML = renderFooter();
+
+        const posts = getBlogPosts();
+
+        function getCategoryLabel(cat) {
+            return t('blog.category_' + cat) || cat;
+        }
+
+        function renderPosts(filter) {
+            const filtered = filter === 'all' ? posts : posts.filter(p => p.category === filter);
+            document.getElementById('blogGrid').innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="card-img-wrapper">
+            <img class="card-img" src="${p.image}" alt="${p.title}" loading="lazy">
+            <span class="card-badge">${getCategoryLabel(p.category)}</span>
+          </div>
+          <div class="card-body">
+            <div style="font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-sm);">
+              <span data-i18n="blog.published_on">${t('blog.published_on')}</span> ${new Date(p.date).toLocaleDateString()} · <span data-i18n="blog.by">${t('blog.by')}</span> ${p.author}
+            </div>
+            <h4 class="card-title">${p.title}</h4>
+            <p class="card-text">${p.excerpt}</p>
+            <a href="#" class="btn btn-secondary btn-sm" data-i18n="blog.read_more">${t('blog.read_more')}</a>
+          </div>
+        </article>
+      `).join('');
+        }
+
+        // Filter
+        document.getElementById('blogFilters').addEventListener('click', (e) => {
+            const tag = e.target.closest('.tag');
+            if (!tag) return;
+            document.querySelectorAll('#blogFilters .tag').forEach(t => t.classList.remove('active'));
+            tag.classList.add('active');
+            renderPosts(tag.dataset.filter);
+        });
+
+        renderPosts('all');
+        initI18n();
+        initHeader();
+        initFooter();
+        requestAnimationFrame(() => initAnimations());
+    </script>
+</body>
+
+</html>
